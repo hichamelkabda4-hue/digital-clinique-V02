@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset global pour supprimer les espaces blancs au sommet */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Variables de mise en page */
+:root {
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 80px;
+    --transition-speed: 0.3s;
+}
+
+/* Sidebar Layout */
+#sidebar {
+    width: var(--sidebar-width);
+    transition: width var(--transition-speed) ease;
+}
+
+#sidebar.collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+/* Ajustement du contenu principal selon l'état du sidebar */
+.sidebar-collapsed main {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+/* Empêcher les flashs de transition au chargement */
+body:not(.loaded) * {
+    transition: none !important;
+}
+
+body.loaded {
+    transition: background-color 0.3s ease;
+}
+
+/* Styles personnalisés pour le calendrier et les tableaux */
+#calendar {
+    max-width: 100%;
+    margin: 20px 0;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.datatable {
+    width: 100% !important;
+    margin-top: 1rem;
+}
+
+/* Gestion de la visibilité pour JS */
+.show {
+    display: block !important;
+}
+
+#mobileMenu {
+    display: none;
+}
+
+#mobileMenu.show {
+    display: flex;
+}
+ body:not(.loaded) {
+            opacity: 0;
+            transform: translateY(12px);
+            overflow: hidden;
+        }
